@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+
+<html lang="ja">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>BERNER LAND</title>
+
+<style>
+
+*{box-sizing:border-box}
+
+body{margin:0;background:#eee9df;color:#30291f;font-family:system-ui,sans-serif}
+
+main{max-width:480px;margin:auto;padding:16px}
+
+h1{font-size:24px;margin:10px 0}
+
+header{display:flex;justify-content:space-between;align-items:center}
+
+.panel{background:white;border-radius:20px;padding:16px;margin:14px 0;box-shadow:0 4px 15px #0001}
+
+button{border:0;border-radius:12px;padding:14px;background:#365b43;color:white;font-size:16px;font-weight:bold}
+
+button:disabled{opacity:.4}
+
+.alt{background:#e9e2d5;color:#40382d}
+
+nav,.buttons{display:flex;gap:8px;flex-wrap:wrap}
+
+nav button,.buttons button{flex:1}
+
+img{width:100%;height:250px;object-fit:contain;background:#f4f1eb;border-radius:12px}
+
+#boss{font-size:48px}
+
+.hidden{display:none}
+
+small{color:#746653}
+
+p{line-height:1.6}
+
+textarea{width:100%;min-height:100px;padding:10px;font-size:16px;border:1px solid #ccc;border-radius:10px}
+
+</style>
+
+</head>
+
+<body>
+
+<main>
+
+<header>
+
+<h1>🐾 BERNER LAND</h1>
+
+<b id="bp">0 BP</b>
+
+</header>
+
+<small>受付試作版 Ver.0.1.1</small>
+
+<div class="panel">
+
+<span id="boss">🐶😎</span>
+
+<b>ボス・まろ</b>
+
+<p id="speech">バーニーズのお客様を迎えてくれ！</p>
+
+</div>
+
+<nav>
+
+<button onclick="show('game')">受付</button>
+
+<button class="alt" onclick="show('book')">図鑑</button>
+
+<button class="alt" onclick="show('park')">楽園</button>
+
+<button class="alt" onclick="show('settings')">保存</button>
+
+</nav>
+
+<section id="game" class="panel">
+
+<small id="count"></small>
+
+<h2>この子はバーニーズ？</h2>
+
+<img id="photo" alt="来園した犬">
+
+<p id="clue"></p>
+
+<div class="buttons">
+
+<button id="yes" onclick="answer(true)" disabled>入場 OK</button>
+
+<button id="no" class="alt" onclick="answer(false)" disabled>お見送り</button>
+
+</div>
+
+<p id="feedback"></p>
+
+<button id="next" onclick="advance()" disabled>次のお客様 →</button>
+
+</section>
+
+<section id="book" class="panel hidden"></section>
+
+<section id="park" class="panel hidden"></section>
+
+<section id="settings" class="panel hidden">
+
+<h2>💾 セーブ管理</h2>
+
+<p id="status">保存状態を確認中</p>
+
+<button onclick="save()">手動セーブ</button>
+
+<h3>バックアップ・復元</h3>
+
+<p>バックアップを作成し、iPhoneのメモ帳などに保存してください。</p>
+
+<textarea id="backup" placeholder="セーブデータ"></textarea>
+
+<div class="buttons">
+
+<button onclick="exportSave()">バックアップ作成</button>
+
+<button class="alt" onclick="importSave()">復元</button>
+
+</div>
+
+<p id="message"></p>
+
+</section>
+
+<small>いつでも、大好きな犬に会える場所。</small>
+
+</main>
+
+<script>
+
+const dogs=[
+
+['バーニーズ・マウンテン・ドッグ','mountain/bernese',true,'黒・白・茶の長毛。スイス原産の大型犬。'],
+
+['ゴールデン・レトリーバー','retriever/golden',false,'金色の被毛が特徴。英国原産。'],
+
+['セント・バーナード','stbernard',false,'スイス原産。白と赤褐色の被毛が代表的。'],
+
+['ロットワイラー','rottweiler',false,'黒と茶の短毛。ドイツ原産。'],
+
+['柴犬','shiba',false,'日本原産。立ち耳と巻き尾が特徴。'],
+
+['バーニーズ・マウンテン・ドッグ','mountain/bernese',true,'豊かな被毛と茶色の眉、白い胸が特徴。'],
+
+['シベリアン・ハスキー','husky',false,'そり犬として活躍。立ち耳が特徴。']
+
+];
+
+const el=id=>document.getElementById(id);
+
+let s={bp:0,admitted:0,seen:[],round:0,updated:0};
+
+let db=null,i=0,locked=true,token=0,revision=0;
+
+function valid(v){
+
+return v&&['bp','admitted','round'].every(k=>Number.isSafeInteger(v[k])&&v[k]>=0)&&Array.isArray(v.seen)&&v.seen.every(n=>dogs.some(d=>d[0]===n));
+
+}
+
+function openDB(){
+
+return new Promise(resolve=>{
+
+try{
+
+const r=indexedDB.open('BernerLand',1);
+
+r.onupgradeneeded=()=>r.result.createObjectStore('saves');
+
+r.onsuccess=()=>{db=r.result;resolve(db)};
+
+r.onerror=()=>resolve(null);
+
+r.onblocked=()=>resolve(null);
+
+}catch(e){resolve(null)}
+
+});
+
+}
+
+function readDB(){
+
+return new Promise(resolve=>{
+
+if(!db)return resolve(null);
+
+try{
+
+const r=db.transaction('saves').objectStore('saves').get('main');
+
+r.onsuccess=()=>resolve(r.result);
+
+r.onerror=()=>resolve(null);
+
+}catch(e){resolve(null)}
+
+});
+
+}
+
+function writeDB(data){
+
+return new Promise(resolve=>{
+
+if(!db)return resolve(false);
+
+try{
+
+const t=db.transaction('saves','readwrite');
+
+t.objectStore('saves').put(data,'main');
+
+t.oncomplete=()=>resolve(true);
+
+t.onerror=t.onabort=()=>resolve(false);
+
+}catch(e){resolve(false)}
+
+});
+
+}
+
+function update(){
+
+el('bp').textContent=s.bp+' BP';
+
+}
+
+async function save(){
+
+const rev=++revision;
+
+s.updated=Date.now();
+
+const data=JSON.parse(JSON.stringify(s));
+
+let a=false;
+
+try{
+
+localStorage.setItem('berner01',JSON.stringify(data));
+
+a=localStorage.getItem('berner01')===JSON.stringify(data);
+
+}catch(e){}
+
+update();
+
+el('status').textContent='保存中…';
+
+const b=await writeDB(data);
+
+if(rev!==revision)return;
+
+el('status').textContent='端末内保存：'+(a?'成功':'失敗')+' / 二重保存：'+(b?'成功':'利用不可')+'　※再起動後の保持は別途確認';
+
+}
+
+function exportSave(){
+
+el('backup').value=JSON.stringify(s);
+
+el('backup').focus();
+
+el('backup').select();
+
+el('message').textContent='表示されたデータをコピーしてメモ帳に保存してください。';
+
+}
+
+function importSave(){
+
+try{
+
+const v=JSON.parse(el('backup').value);
+
+if(!valid(v))throw Error();
+
+if(!confirm('現在の記録をバックアップの内容で置き換えますか？'))return;
+
+s=v;
+
+save();
+
+load();
+
+el('message').textContent='復元しました！';
+
+}catch(e){
+
+el('message').textContent='セーブデータを確認してください。';
+
+}
+
+}
+
+function show(id){
+
+['game','book','park','settings'].forEach(x=>el(x).classList.toggle('hidden',x!==id));
+
+if(id==='book'){
+
+el(id).innerHTML='<h2>📖 犬種図鑑</h2>'+(s.seen.length?s.seen.map(n=>'<p><b>'+n+'</b><br>'+dogs.find(d=>d[0]===n)[3]+'</p>').join(''):'受付で犬に出会うと登録されます。');
+
+}
+
+if(id==='park'){
+
+el(id).innerHTML='<h2>🌳 小さなお庭</h2><p>迎えたバーニーズ：'+s.admitted+'匹</p><p style="font-size:32px">'+'🐕 '.repeat(Math.min(s.admitted,30))+'</p><p>施設建設は今後追加予定。</p>';
+
+}
+
+}
+
+async function load(){
+
+locked=true;
+
+const d=dogs[i],t=++token;
+
+el('count').textContent='受付 '+(s.round+1)+'匹目';
+
+el('feedback').textContent='';
+
+el('clue').textContent='写真を読み込み中…';
+
+el('photo').removeAttribute('src');
+
+el('photo').style.display='block';
+
+el('yes').disabled=el('no').disabled=true;
+
+el('next').disabled=true;
+
+let ready=false;
+
+const finish=photo=>{
+
+if(t!==token||ready)return;
+
+ready=true;
+
+clearTimeout(timer);
+
+el('photo').style.display=photo?'block':'none';
+
+el('clue').textContent=photo?'写真をよく観察しよう。':d[3];
+
+locked=false;
+
+el('yes').disabled=el('no').disabled=false;
+
+};
+
+const timer=setTimeout(()=>finish(false),7000);
+
+try{
+
+const r=await fetch('https://dog.ceo/api/breed/'+d[1]+'/images/random');
+
+const j=await r.json();
+
+if(t!==token||ready)return;
+
+if(j.status!=='success')throw Error();
+
+el('photo').onerror=()=>finish(false);
+
+el('photo').onload=()=>finish(true);
+
+el('photo').src=j.message;
+
+}catch(e){finish(false)}
+
+}
+
+function answer(a){
+
+if(locked)return;
+
+locked=true;
+
+const d=dogs[i],ok=a===d[2];
+
+s.round++;
+
+if(!s.seen.includes(d[0]))s.seen.push(d[0]);
+
+if(ok){
+
+s.bp+=10;
+
+if(a)s.admitted++;
+
+}
+
+el('feedback').textContent=(ok?'正解！ +10 BP':'惜しい！')+' '+d[0]+'。'+d[3];
+
+el('speech').textContent=ok?'さすがだな！🐾':a?'おっと、紛れ込んだかも！？':'次はきっと見分けられるぞ！';
+
+el('yes').disabled=el('no').disabled=true;
+
+el('next').disabled=false;
+
+save();
+
+}
+
+function advance(){
+
+let n;
+
+do{n=Math.floor(Math.random()*dogs.length)}while(n===i);
+
+i=n;
+
+load();
+
+}
+
+async function start(){
+
+try{
+
+const a=JSON.parse(localStorage.getItem('berner01'));
+
+if(valid(a))s=a;
+
+}catch(e){}
+
+await Promise.race([
+
+openDB().then(readDB).then(b=>{
+
+if(valid(b)&&(b.updated||0)>(s.updated||0))return b;
+
+return null;
+
+}),
+
+new Promise(r=>setTimeout(()=>r(null),3000))
+
+]).then(b=>{if(b)s=b});
+
+update();
+
+save();
+
+load();
+
+}
+
+start();
+
+</script>
+
+</body>
+
+</html>
