@@ -33,21 +33,70 @@ small{color:#746653}
 p{line-height:1.6}
 textarea{width:100%;min-height:100px;padding:10px;font-size:16px;border:1px solid #ccc;border-radius:10px}
 #status,#message{overflow-wrap:anywhere}
+/* Ver.0.4: 写真付き犬種図鑑（既存の操作・配色を維持） */
+#book h2{margin:4px 0 10px;font-size:22px}
+#book .book-count{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 0 8px}
+#book .book-count strong{font-size:20px;color:#365b43;font-variant-numeric:tabular-nums}
+#book .book-count span{font-size:12px;color:#746653}
+.book-progress{height:8px;border-radius:8px;background:#e8e3d9;overflow:hidden;margin-bottom:14px}
+.book-progress div{height:100%;background:#365b43;border-radius:8px}
+.book-tools{display:flex;gap:7px;margin:0 0 14px}
+.book-tools button{flex:1;font-size:13px;padding:10px 6px}
+.book-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;align-items:stretch}
+.book-card{padding:0;display:flex;flex-direction:column;text-align:left;min-width:0;overflow:hidden;border-radius:13px;background:#f8f6f0;color:#30291f;border:1px solid #e6e0d5;line-height:1.45;font-weight:normal;box-shadow:0 2px 4px #00000007}
+button.book-card:active{background:#efebdf;transform:scale(.985)}
+button.book-card:focus-visible{outline:3px solid #688f73;outline-offset:2px}
+.book-thumb{background:#e9e4da;position:relative;width:100%;aspect-ratio:4/3;display:grid;place-items:center;overflow:hidden;border-radius:12px 12px 0 0}
+.book-thumb img{display:block;width:100%;height:100%;object-fit:cover;min-height:0}
+.book-placeholder{display:flex;align-items:center;justify-content:center;text-align:center;padding:8px;color:#746653;font-size:12px;line-height:1.4}
+.book-card-name{display:block;font-weight:750;font-size:14px;line-height:1.4;overflow-wrap:anywhere}
+.book-card-summary{display:block;color:#625a4d;font-size:12px;line-height:1.5;margin:5px 0 0;overflow-wrap:anywhere}
+.book-card-copy{padding:10px;display:flex;flex-direction:column;flex:1}
+.book-card.locked{border-style:dashed;background:#f9f7f2}
+.book-card.locked .book-thumb{background:#ede9e0;color:#988e7d;font-weight:800;font-size:38px}
+.book-card.locked .book-card-name{color:#847d71}
+.book-card.locked .book-card-copy{padding:10px}
+.book-card.locked .book-card-summary{color:#887f72}
+.book-card-detail{display:block;margin-top:auto;padding-top:8px;color:#365b43;font-weight:700;font-size:12px}
+.book-back{font-size:14px;padding:10px 14px;margin:0 0 14px}
+.book-hero{position:relative;border-radius:13px;background:#eeeae2;height:auto;aspect-ratio:4/3;overflow:hidden;margin:0 0 14px;display:grid;place-items:center}
+.book-hero img{width:100%;height:100%;object-fit:contain;min-height:0}
+.book-hero .book-placeholder{font-size:14px}
+.book-english{color:#746653;font-size:13px;margin:0 0 12px}
+.book-detail-meta{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 13px}
+.book-detail-meta span{background:#eeeae2;padding:5px 9px;border-radius:8px;font-size:12px;color:#4d463a}
+.book-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 16px}
+.book-stats div{background:#f3f0e9;border-radius:9px;padding:10px 8px;min-width:0}
+.book-stats small{display:block;font-size:11px;margin-bottom:4px}
+.book-stats b{font-size:13px;line-height:1.4;overflow-wrap:anywhere}
+.book-unit{display:block;font-size:11px;color:#746653}
+.book-section{margin:0;padding:13px 0;border-top:1px solid #ede9e1}
+.book-section h3{margin:0 0 5px;font-size:16px;color:#365b43}
+.book-section p{margin:0;font-size:14px;line-height:1.7;overflow-wrap:anywhere}
+.book-maro{border:0;background:#e8efe6;border-radius:13px;padding:13px;margin:6px 0 15px}
+.book-maro small{display:block;line-height:1.6;margin-top:5px;font-size:12px}
+.book-source{font-size:12px;color:#746653;line-height:1.7;padding:9px 0 0}
+.book-source summary{cursor:pointer;color:#365b43;font-weight:700;padding:8px 0}
+.book-source a{color:#365b43;overflow-wrap:anywhere}
+.book-source li{margin:4px 0}
+.book-retry{display:block;margin:0 auto 12px;font-size:13px;padding:10px 14px}
+.book-empty{color:#746653;text-align:center;font-size:14px;padding:16px 0}
+@media(max-width:340px){#book{padding:12px}.book-grid{gap:8px}.book-card-copy{padding:8px}.book-card-name{font-size:13px}.book-stats{grid-template-columns:1fr}.book-stats small{display:inline;margin-right:10px}.book-unit{display:inline;margin-left:3px}}
 </style>
 </head>
 <body>
 <main>
 <header><h1>🐾 BERNER LAND</h1><b id="bp">— BP</b></header>
-<small>受付試作版 Ver.0.3</small>
+<small>図鑑アップデート Ver.0.4</small>
 <div class="panel" id="bossCard">
 <div id="bossPortrait"><img id="bossImage" alt="黒いサングラス、赤い首輪、金色の骨型名札のボスまろ" width="780" height="520" hidden><span id="boss">🐶😎</span></div>
 <div id="bossText"><b>ボス・まろ</b><p id="speech" aria-live="polite">バーニーズのお客様を迎えてくれ！</p></div>
 </div>
 <nav>
-<button onclick="show('game')">受付</button>
-<button class="alt" onclick="show('book')">図鑑</button>
-<button class="alt" onclick="show('park')">楽園</button>
-<button class="alt" onclick="show('settings')">保存</button>
+<button data-tab="game" aria-current="page" onclick="show('game')">受付</button>
+<button class="alt" data-tab="book" onclick="show('book')">図鑑</button>
+<button class="alt" data-tab="park" onclick="show('park')">楽園</button>
+<button class="alt" data-tab="settings" onclick="show('settings')">保存</button>
 </nav>
 <section id="game" class="panel">
 <div id="streakRow"><small id="count">セーブデータを確認中…</small><div><span id="streakCount">連続正解 0</span> <span id="bestStreak">最高 0</span></div></div>
@@ -162,6 +211,7 @@ const dogs=[
 ];
 const el=id=>document.getElementById(id);
 const byName=new Map(dogs.map(d=>[d[0],d]));
+const BREED_DATA=[{"id":"mountain/bernese","gameName":"バーニーズ・マウンテン・ドッグ","displayName":"バーニーズ・マウンテン・ドッグ","englishName":"Bernese Mountain Dog","isBerner":true,"origin":"スイス","sizeClass":"大型","heightCm":"58～70","weightKg":"32～52","lifeExpectancyYears":"7～10","history":"ベルン周辺の農場で牛追い、番犬、荷車の牽引を担った。 1907年に犬種保存のクラブが設立され、1910年頃に現在の名称が広まった。","appearance":"黒を地色に茶の眉・頬・脚と白い鼻筋・胸を持つ長いダブルコート。垂れ耳で骨太。","temperament":"穏やかで家族に愛情深く、落ち着きのある傾向。","care":"適度な散歩と遊び。長毛は丁寧にブラッシングし、暑さと成長期の関節に配慮。","healthNotes":"股関節形成不全、肘関節異形成、組織球性肉腫。米国犬種クラブは眼・心臓・変性性脊髄症などの確認も推奨。","comparison":"グレーター・スイス・マウンテン・ドッグは似た三色だが短毛。オーストラリアン・シェパードのトライカラーは体格や頭部も観察しよう。","trivia":"胸の白模様は逆十字に見えることがある。スイスの4種のゼネンフントの中で唯一の長毛種。 仲間はグレーター・スイス、アッペンツェラー、エントレブッハー。乳製品などを運ぶ荷車を引いていた。","gameHint":"黒・白・茶の長毛と、がっしりした体格。スイス原産。","photoApi":"https://dog.ceo/api/breed/mountain/bernese/images/random/3","sources":[{"label":"AKC 犬種紹介","url":"https://www.akc.org/dog-breeds/bernese-mountain-dog/"},{"label":"PetMD 犬種の健康・飼育","url":"https://www.petmd.com/dog/breeds/bernese-mountain-dog"},{"label":"JKC 補足資料","url":"https://www.jkc.or.jp/breeds/bernese-mountain-dog/"},{"label":"BMDCA 補足資料","url":"https://www.bmdca.org/recommended-testing"},{"label":"BMDCA 補足資料","url":"https://www.bmdca.org/histiocytic-sarcoma-risk-test"},{"label":"AKC・犬種クラブ 補足資料","url":"https://www.akc.org/expert-advice/dog-breeds/bernese-mountain-dog-history/"},{"label":"BMDCA 補足資料","url":"https://www.bmdca.org/breed-standard"},{"label":"AKC・犬種クラブ 補足資料","url":"https://www.akc.org/expert-advice/dog-breeds/sennenhunde-breeds/"},{"label":"AKC・犬種クラブ 補足資料","url":"https://www.akc.org/expert-advice/dog-breeds/bernese-mountain-dog-versus-greater-swiss-mountain-dog-how-to-tell-the-difference/"},{"label":"JKC 補足資料","url":"https://www.jkc.or.jp/forms/typelist/"}],"contentStatus":"draft_review_before_release","maroNote":{"text":"黒い毛に隠れているけど、俺の地肌はほんのり青かったんだぞ！","basis":"いせの愛犬まろについての実際の観察。すべてのバーニーズに共通する特徴とは断定しない。"},"extraFacts":{"localName":"Berner Sennenhund","heightJKC":"雄64～70cm、雌58～66cm","coat":"長い被毛はまっすぐか軽い波状。","markings":"茶の眉・頬・四肢と、鼻筋から胸の白い模様が見分け方の手がかり。白い足先や尾端は個体差もある。","fourSwissBreeds":["バーニーズ","グレーター・スイス","アッペンツェラー","エントレブッハー"]}},{"id":"retriever/golden","gameName":"ゴールデン・レトリーバー","displayName":"ゴールデン・レトリーバー","englishName":"Golden Retriever","isBerner":false,"origin":"英国（スコットランド）","sizeClass":"大型","heightCm":"55～61","weightKg":"25～34","lifeExpectancyYears":"10～12","history":"撃ち落とした鳥を回収する猟犬として発展。","appearance":"金色～クリームの長めの被毛、垂れ耳、尾の飾り毛。","temperament":"人との協力を好み、陽気で学習意欲が高い傾向。","care":"毎日の散歩、持ってこい遊び。換毛期と耳の手入れ。","healthNotes":"股関節・肘関節の形成異常。","comparison":"ラブラドールは短毛で尾の飾り毛が少ない。","trivia":"レトリーバーは獲物を回収する犬を意味する。","gameHint":"金色の長めの被毛と垂れ耳が特徴。英国原産。","photoApi":"https://dog.ceo/api/breed/retriever/golden/images/random/3","sources":[{"label":"AKC 犬種紹介","url":"https://www.akc.org/dog-breeds/golden-retriever/"},{"label":"PetMD 犬種の健康・飼育","url":"https://www.petmd.com/dog/breeds/golden-retriever"},{"label":"JKC 補足資料","url":"https://www.jkc.or.jp/forms/typelist/"},{"label":"PetMD 補足資料","url":"https://www.petmd.com/dog/conditions/musculoskeletal/hip-dysplasia-dogs"}],"contentStatus":"draft_review_before_release"},{"id":"stbernard","gameName":"セント・バーナード","displayName":"セント・バーナード","englishName":"Saint Bernard","isBerner":false,"origin":"スイス","sizeClass":"超大型","heightCm":"66～76","weightKg":"54～82","lifeExpectancyYears":"8～10","history":"アルプスの峠の救護施設で旅人の捜索などに活躍。","appearance":"白に赤褐色の大きな斑、厚い頭部、垂れ耳。長毛・短毛がいる。","temperament":"温和で忍耐強い傾向。","care":"穏やかな散歩、暑さ対策。被毛、口周辺、耳を清潔に。","healthNotes":"股関節の健康、胃拡張・胃捻転。","comparison":"バーニーズは通常黒が地色で茶眉が目立つ。","trivia":"雪山での救護活動と結びつく有名な犬種。","gameHint":"スイス原産の大型犬。白と赤褐色の被毛が代表的。","photoApi":"https://dog.ceo/api/breed/stbernard/images/random/3","sources":[{"label":"AKC 犬種紹介","url":"https://www.akc.org/dog-breeds/st-bernard/"},{"label":"PetMD 犬種の健康・飼育","url":"https://www.petmd.com/dog/breeds/saint-bernard"}],"contentStatus":"draft_review_before_release"},{"id":"rottweiler","gameName":"ロットワイラー","displayName":"ロットワイラー","englishName":"Rottweiler","isBerner":false,"origin":"ドイツ","sizeClass":"大型","heightCm":"56～69","weightKg":"36～61","lifeExpectancyYears":"9～10","history":"牛の移動や荷車の仕事に使われ、ロットヴァイルの名を持つ。","appearance":"黒と茶の短毛、幅広い頭、筋肉質の体。","temperament":"落ち着きと警戒心があり家族に忠実な傾向。","care":"運動と頭を使う遊び、早期の社会化。短毛も定期的に手入れ。","healthNotes":"股関節など大型犬の関節の健康。","comparison":"ドーベルマンはより細長い頭部と脚、バーニーズは白い模様と長毛が特徴。","trivia":"茶色い眉は黒毛とのコントラストで表情がはっきり見える。","gameHint":"黒と茶の短毛が特徴。ドイツ原産。","photoApi":"https://dog.ceo/api/breed/rottweiler/images/random/3","sources":[{"label":"AKC 犬種紹介","url":"https://www.akc.org/dog-breeds/rottweiler/"},{"label":"PetMD 犬種の健康・飼育","url":"https://www.petmd.com/dog/breeds/rottweiler"}],"contentStatus":"draft_review_before_release"},{"id":"shiba","gameName":"柴犬","displayName":"柴犬","englishName":"Shiba Inu","isBerner":false,"origin":"日本","sizeClass":"小～中型","heightCm":"34～42","weightKg":"8～10","lifeExpectancyYears":"13～16","history":"日本の山地で小動物や鳥などの猟を担ってきた。","appearance":"三角の立ち耳、巻き尾または差し尾、赤・黒褐色・胡麻などのダブルコート。","temperament":"自立心があり警戒心も見られる傾向。","care":"散歩と探索、信頼関係を大切にした練習。換毛期にはこまめにブラシ。","healthNotes":"アレルギー、膝蓋骨脱臼。","comparison":"秋田犬は明らかに大きく骨太。日本スピッツは白い長毛。","trivia":"裏白と呼ばれる淡い色の模様が口周りや胸などに見られる。","gameHint":"日本原産。立ち耳と巻き尾が特徴。","photoApi":"https://dog.ceo/api/breed/shiba/images/random/3","sources":[{"label":"AKC 犬種紹介","url":"https://www.akc.org/dog-breeds/shiba-inu/"},{"label":"PetMD 犬種の健康・飼育","url":"https://www.petmd.com/dog/breeds/shiba-inu"}],"contentStatus":"draft_review_before_release"},{"id":"husky","gameName":"シベリアン・ハスキー","displayName":"シベリアン・ハスキー","englishName":"Siberian Husky","isBerner":false,"origin":"ロシア（シベリア）","sizeClass":"中型","heightCm":"51～60","weightKg":"16～27","lifeExpectancyYears":"12～14","history":"北方の人々と暮らし、軽い荷を長距離運ぶそり犬として働いた。","appearance":"厚いダブルコート、立ち耳、アーモンド形の目。青眼、茶眼、左右異色もある。","temperament":"社交的で活動的、声による交流を好む傾向。","care":"十分な運動と探索。暑さや飛び出しに配慮し、換毛期の手入れを。","healthNotes":"白内障、進行性網膜萎縮（PRA）、股関節形成不全。","comparison":"マラミュートは骨太で重量があり、ハスキーは比較的軽快。","trivia":"遠吠えや「おしゃべり」のような声もする。","gameHint":"そり犬として活躍。立ち耳と厚い被毛が特徴。","photoApi":"https://dog.ceo/api/breed/husky/images/random/3","sources":[{"label":"PetMD 犬種の健康・飼育","url":"https://www.petmd.com/dog/breeds/siberian-husky"},{"label":"参考資料 補足資料","url":"https://www.shca.org/siberian-husky-standard"},{"label":"AKC・犬種クラブ 補足資料","url":"https://www.akc.org/expert-advice/dog-breeds/siberian-husky-right-for-you/"}],"contentStatus":"draft_review_before_release"},{"id":"chihuahua","gameName":"チワワ","displayName":"チワワ","englishName":"Chihuahua","isBerner":false,"origin":"メキシコ","sizeClass":"超小型","heightCm":"13～20","weightKg":"約2.7以下（AKC目安）","lifeExpectancyYears":"14～16","history":"メキシコに由来する小型の伴侶犬。","appearance":"大きな立ち耳、丸い頭、小さい体。短毛と長毛がいる。","temperament":"好奇心が強く、親しい人と密に過ごすことを好む傾向。","care":"短い散歩と室内遊び。寒さや落下、歯のケアに配慮。","healthNotes":"歯周病、膝蓋骨脱臼など小型犬の健康チェック。","comparison":"ミニチュア・ピンシャーは脚と口元が比較的長い。","trivia":"公認犬種の中でも特に小さい部類。","gameHint":"小柄で大きな耳が特徴。メキシコ原産。","photoApi":"https://dog.ceo/api/breed/chihuahua/images/random/3","sources":[{"label":"AKC 犬種紹介","url":"https://www.akc.org/dog-breeds/chihuahua/"},{"label":"PetMD 犬種の健康・飼育","url":"https://www.petmd.com/dog/breeds/chihuahua"}],"contentStatus":"draft_review_before_release"},{"id":"poodle/toy","gameName":"プードル","displayName":"トイ・プードル（プードル）","englishName":"Toy Poodle","isBerner":false,"origin":"ドイツ発祥・フランスで発展","sizeClass":"超小型","heightCm":"約25以下（AKCトイ）","weightKg":"2～3","lifeExpectancyYears":"10～18","history":"プードルは水猟の回収犬にルーツがあり、小型タイプは伴侶犬として発展。","appearance":"縮れた被毛、垂れ耳、すっきりした体型。トリミングで印象が変わる。","temperament":"学習意欲が高く人との遊びを好む傾向。","care":"散歩、知育遊び、こまめなブラシと定期的なカット。","healthNotes":"膝蓋骨脱臼、眼や歯の病気。","comparison":"ビションは丸い輪郭が目立つがカットでも似る。顔や体型を確認。","trivia":"現在のゲーム画像はトイ・プードル。スタンダードなどのサイズもある。","gameHint":"巻き毛が特徴。この分類ではトイサイズが登場。","photoApi":"https://dog.ceo/api/breed/poodle/toy/images/random/3","sources":[{"label":"AKC 犬種紹介","url":"https://www.akc.org/dog-breeds/poodle-toy/"},{"label":"PetMD 犬種の健康・飼育","url":"https://www.petmd.com/dog/breeds/toy-poodle"},{"label":"PetMD 補足資料","url":"https://www.petmd.com/dog/care/longest-living-dog-breeds"}],"contentStatus":"draft_review_before_release"},{"id":"pomeranian","gameName":"ポメラニアン","displayName":"ポメラニアン","englishName":"Pomeranian","isBerner":false,"origin":"ドイツ・ポーランド周辺のポメラニアに由来","sizeClass":"超小型","heightCm":"15～18","weightKg":"1.4～3.2","lifeExpectancyYears":"12～16","history":"北方系スピッツから小型化され、伴侶犬として人気に。","appearance":"ふさふさの二重毛皮、小さな立ち耳、背にかかる尾。多彩な毛色。","temperament":"活発で好奇心旺盛、周囲への反応が敏感な傾向。","care":"短い散歩と遊び、毛玉予防。小さな体への衝撃に配慮。","healthNotes":"脱毛症（アロペシアX）、低血糖。","comparison":"日本スピッツは通常より大きく、白い被毛。","trivia":"豊かな被毛のため、実際の骨格より大きく見える。","gameHint":"ふんわりした被毛と小さな立ち耳。","photoApi":"https://dog.ceo/api/breed/pomeranian/images/random/3","sources":[{"label":"AKC 犬種紹介","url":"https://www.akc.org/dog-breeds/pomeranian/"},{"label":"PetMD 犬種の健康・飼育","url":"https://www.petmd.com/dog/breeds/pomeranian"}],"contentStatus":"draft_review_before_release"},{"id":"dachshund","gameName":"ダックスフンド","displayName":"ダックスフンド","englishName":"Dachshund","isBerner":false,"origin":"ドイツ","sizeClass":"小型","heightCm":"標準20～23／ミニ13～15","weightKg":"標準7～15／ミニ5以下","lifeExpectancyYears":"12～16","history":"アナグマなどを巣穴で追う猟犬として発達。","appearance":"長い胴、短い脚、垂れ耳。スムース・ロング・ワイヤーの毛質。","temperament":"好奇心と粘り強さが目立つ傾向。","care":"散歩と嗅覚遊び。体重管理を心がけ、背中に負担のかかる動作に配慮。","healthNotes":"椎間板疾患（IVDD）。","comparison":"バセット・ハウンドはさらに重く、耳が特に長い。","trivia":"名前はドイツ語でアナグマの犬という意味。","gameHint":"胴が長く、脚が短い体型が特徴。","photoApi":"https://dog.ceo/api/breed/dachshund/images/random/3","sources":[{"label":"AKC 犬種紹介","url":"https://www.akc.org/dog-breeds/dachshund/"},{"label":"PetMD 犬種の健康・飼育","url":"https://www.petmd.com/dog/breeds/dachshund"}],"contentStatus":"draft_review_before_release"},{"id":"maltese","gameName":"マルチーズ","displayName":"マルチーズ","englishName":"Maltese","isBerner":false,"origin":"地中海中央部（マルタにちなむ）","sizeClass":"超小型","heightCm":"18～23","weightKg":"約3.2以下（AKC目安）","lifeExpectancyYears":"12～15","history":"地中海の港町などで人の伴侶として長く親しまれた。","appearance":"白い絹のような長毛、垂れ耳、黒い鼻と目。","temperament":"親しみやすく遊び好きな傾向。","care":"やさしい散歩、毛のもつれと目周りの汚れ、歯の手入れ。","healthNotes":"膝蓋骨脱臼。","comparison":"ビションは巻き毛で丸い形、マルチーズは直毛が基本。","trivia":"白い被毛と黒い目鼻の対比が特徴的。","gameHint":"白い被毛と小柄な体格が特徴。","photoApi":"https://dog.ceo/api/breed/maltese/images/random/3","sources":[{"label":"AKC 犬種紹介","url":"https://www.akc.org/dog-breeds/maltese/"},{"label":"PetMD 犬種の健康・飼育","url":"https://www.petmd.com/dog/breeds/maltese"}],"contentStatus":"draft_review_before_release"},{"id":"terrier/yorkshire","gameName":"ヨークシャー・テリア","displayName":"ヨークシャー・テリア","englishName":"Yorkshire Terrier","isBerner":false,"origin":"英国（ヨークシャー）","sizeClass":"超小型","heightCm":"18～20","weightKg":"約3.2（AKC目安）","lifeExpectancyYears":"11～15","history":"工場などでネズミを捕る小さなテリアから伴侶犬へ。","appearance":"細く絹状の被毛。成犬は青みのある鋼色と茶が代表的。立ち耳。","temperament":"勇敢で活動的な傾向。","care":"散歩や室内遊び、長毛のブラシ、歯のケア。","healthNotes":"歯周病、低血糖。","comparison":"マルチーズは白毛、ヨーキーは青鋼色と茶の組み合わせ。","trivia":"被毛の色は成長とともに変化することがある。","gameHint":"細くつやのある被毛を持つ小型犬。","photoApi":"https://dog.ceo/api/breed/terrier/yorkshire/images/random/3","sources":[{"label":"AKC 犬種紹介","url":"https://www.akc.org/dog-breeds/yorkshire-terrier/"},{"label":"PetMD 犬種の健康・飼育","url":"https://www.petmd.com/dog/breeds/yorkshire-terrier"}],"contentStatus":"draft_review_before_release"},{"id":"shihtzu","gameName":"シーズー","displayName":"シーズー","englishName":"Shih Tzu","isBerner":false,"origin":"チベットにルーツ・中国で発展","sizeClass":"小型","heightCm":"23～27","weightKg":"4～7","lifeExpectancyYears":"10～18","history":"宮廷で親しまれた小型の伴侶犬。","appearance":"丸い頭、短い鼻、垂れ耳、長く豊かな被毛。","temperament":"人に親しみ、ゆったり過ごすことも好きな傾向。","care":"無理のない散歩、毎日の毛・目の手入れ。暑さに注意。","healthNotes":"短頭種気道症候群。","comparison":"ペキニーズは顔がより平たく、首周りの毛が豊かな傾向。","trivia":"シーズーは獅子を意味する呼び名。","gameHint":"丸い顔と豊かな長毛が特徴。","photoApi":"https://dog.ceo/api/breed/shihtzu/images/random/3","sources":[{"label":"AKC 犬種紹介","url":"https://www.akc.org/dog-breeds/shih-tzu/"},{"label":"PetMD 犬種の健康・飼育","url":"https://www.petmd.com/dog/breeds/shih-tzu"}],"contentStatus":"draft_review_before_release"},{"id":"pug","gameName":"パグ","displayName":"パグ","englishName":"Pug","isBerner":false,"origin":"中国","sizeClass":"小型","heightCm":"25～33","weightKg":"6～8","lifeExpectancyYears":"13～15","history":"中国の古い伴侶犬で、後にヨーロッパでも親しまれた。","appearance":"短い鼻と顔のしわ、丸い頭、垂れ耳、巻き尾。フォーンや黒。","temperament":"陽気で人と過ごすことを好む傾向。","care":"体調に合わせた短い散歩。暑さや呼吸、しわの清潔に配慮。","healthNotes":"短頭種気道症候群。","comparison":"フレンチ・ブルドッグは大きな立ち耳、パグは垂れ耳と巻き尾。","trivia":"巻き尾がわかりやすい観察ポイント。","gameHint":"短い鼻、丸い頭、巻き尾が特徴。","photoApi":"https://dog.ceo/api/breed/pug/images/random/3","sources":[{"label":"AKC 犬種紹介","url":"https://www.akc.org/dog-breeds/pug/"},{"label":"PetMD 犬種の健康・飼育","url":"https://www.petmd.com/dog/breeds/pug"}],"contentStatus":"draft_review_before_release"},{"id":"bulldog/french","gameName":"フレンチ・ブルドッグ","displayName":"フレンチ・ブルドッグ","englishName":"French Bulldog","isBerner":false,"origin":"フランス","sizeClass":"小型","heightCm":"28～33","weightKg":"約12.7未満（AKC上限）","lifeExpectancyYears":"10～12","history":"小型ブルドッグがフランスで伴侶犬として発展。","appearance":"幅広い頭、短毛、コウモリの翼のような立ち耳、短い鼻。","temperament":"遊び好きで家族と過ごすことを好む傾向。","care":"穏やかな運動。暑さと呼吸、顔のしわの手入れを重視。","healthNotes":"短頭種気道症候群。","comparison":"ボストン・テリアは比較的脚が長く細身。","trivia":"耳の形が特徴的で「バットイヤー」と呼ばれる。","gameHint":"コウモリのような大きな立ち耳が特徴。","photoApi":"https://dog.ceo/api/breed/bulldog/french/images/random/3","sources":[{"label":"AKC 犬種紹介","url":"https://www.akc.org/dog-breeds/french-bulldog/"},{"label":"PetMD 犬種の健康・飼育","url":"https://www.petmd.com/dog/breeds/french-bulldog"}],"contentStatus":"draft_review_before_release"},{"id":"papillon","gameName":"パピヨン","displayName":"パピヨン","englishName":"Papillon","isBerner":false,"origin":"フランス・ベルギー","sizeClass":"超小型","heightCm":"20～28","weightKg":"2～5","lifeExpectancyYears":"14～16","history":"ヨーロッパの宮廷で愛された小型スパニエル系の伴侶犬。","appearance":"長い耳の飾り毛、細身の脚、毛の豊かな尾。白地に色の斑。","temperament":"明るく敏捷で学習意欲が高い傾向。","care":"散歩や知育遊び、耳や尾の毛のもつれを防ぐ。","healthNotes":"膝蓋骨、歯と眼の健康チェック。","comparison":"チワワの長毛タイプと比べ、耳の長い飾り毛と細長い体型が手がかり。","trivia":"フランス語で蝶。垂れ耳のファレーヌというタイプもある。","gameHint":"蝶の羽のような飾り毛のある耳が特徴。","photoApi":"https://dog.ceo/api/breed/papillon/images/random/3","sources":[{"label":"AKC 犬種紹介","url":"https://www.akc.org/dog-breeds/papillon/"},{"label":"PetMD 犬種の健康・飼育","url":"https://www.petmd.com/dog/breeds/papillon"},{"label":"PetMD 補足資料","url":"https://www.petmd.com/dog/care/longest-living-dog-breeds"}],"contentStatus":"draft_review_before_release"},{"id":"schnauzer/miniature","gameName":"ミニチュア・シュナウザー","displayName":"ミニチュア・シュナウザー","englishName":"Miniature Schnauzer","isBerner":false,"origin":"ドイツ","sizeClass":"小型","heightCm":"30～36","weightKg":"5～9","lifeExpectancyYears":"12～15","history":"農場の小動物駆除などの仕事をする小型の作業犬として発展。","appearance":"硬めの被毛、長い口ひげと眉、四角い体型。","temperament":"警戒心があり活発、家族との活動を好む傾向。","care":"散歩と遊び、口ひげを清潔にし、定期的なトリミング。","healthNotes":"膵炎など。","comparison":"ヨーキーより体格がしっかりし、ひげと眉が特徴。","trivia":"顔を覆う立派な眉と口ひげは、シュナウザーらしさを観察できるポイント。","gameHint":"口ひげと眉のような飾り毛が特徴。","photoApi":"https://dog.ceo/api/breed/schnauzer/miniature/images/random/3","sources":[{"label":"AKC 犬種紹介","url":"https://www.akc.org/dog-breeds/miniature-schnauzer/"},{"label":"PetMD 犬種の健康・飼育","url":"https://www.petmd.com/dog/breeds/miniature-schnauzer"},{"label":"PetMD 補足資料","url":"https://www.petmd.com/dog/conditions/digestive/c_dg_bile_duct_obstruction"}],"contentStatus":"draft_review_before_release"},{"id":"pekinese","gameName":"ペキニーズ","displayName":"ペキニーズ","englishName":"Pekingese","isBerner":false,"origin":"中国","sizeClass":"小型","heightCm":"15～23","weightKg":"約6.4以下","lifeExpectancyYears":"12～14","history":"古くから中国の宮廷で飼われた伴侶犬。","appearance":"平たい顔、低い体型、首周りのライオンのような長毛。","temperament":"自尊心があり家族に親しむ傾向。","care":"短い散歩、暑さと呼吸に注意。厚い被毛と目周りを手入れ。","healthNotes":"短頭種気道症候群、ドライアイ、膝蓋骨脱臼。","comparison":"シーズーより前半身が幅広く、首周りの毛が目立ちやすい。","trivia":"たてがみのような毛で獅子にも例えられる。","gameHint":"短い鼻とたてがみのような被毛が特徴。","photoApi":"https://dog.ceo/api/breed/pekinese/images/random/3","sources":[{"label":"PetMD 犬種の健康・飼育","url":"https://www.petmd.com/dog/breeds/pekingese"}],"contentStatus":"draft_review_before_release"},{"id":"bulldog/boston","gameName":"ボストン・テリア","displayName":"ボストン・テリア","englishName":"Boston Terrier","isBerner":false,"origin":"米国","sizeClass":"小型","heightCm":"25～30","weightKg":"5～11","lifeExpectancyYears":"11～13","history":"ボストンでブルドッグ系とテリア系の犬から発展。","appearance":"短毛、立ち耳、短い鼻。黒白やブリンドルの白模様でタキシード風。","temperament":"陽気で社交的な傾向。","care":"適度な散歩と遊び、暑さや目のけがに配慮。","healthNotes":"短頭種気道症候群、膝蓋骨脱臼、眼疾患。","comparison":"フレンチ・ブルドッグより脚が長く、耳先が尖り気味。","trivia":"白黒の正装風の姿から「アメリカの紳士」と呼ばれる。","gameHint":"短毛と立ち耳、白い胸の模様がよく見られる。","photoApi":"https://dog.ceo/api/breed/bulldog/boston/images/random/3","sources":[{"label":"PetMD 犬種の健康・飼育","url":"https://www.petmd.com/dog/breeds/boston-terrier"}],"contentStatus":"draft_review_before_release"},{"id":"frise/bichon","gameName":"ビション・フリーゼ","displayName":"ビション・フリーゼ","englishName":"Bichon Frise","isBerner":false,"origin":"ベルギー・フランス（地中海にルーツ）","sizeClass":"小型","heightCm":"24～29","weightKg":"5～8","lifeExpectancyYears":"14～15","history":"地中海周辺からヨーロッパ各地に広がった伴侶犬。","appearance":"純白の巻き毛、丸い黒い目と鼻、垂れ耳。","temperament":"明るく人との遊びを好む傾向。","care":"散歩、室内遊び、毛玉予防と定期的カット。","healthNotes":"皮膚・膝・歯などの健康チェック。","comparison":"トイ・プードルは色が多彩で、体と口元が比較的細い。","trivia":"丸いシルエットはカットによって強調されている。","gameHint":"白く巻いたふわふわの被毛が特徴。","photoApi":"https://dog.ceo/api/breed/frise/bichon/images/random/3","sources":[{"label":"AKC 犬種紹介","url":"https://www.akc.org/dog-breeds/bichon-frise/"},{"label":"PetMD 犬種の健康・飼育","url":"https://www.petmd.com/dog/breeds/bichon-frise"}],"contentStatus":"draft_review_before_release"},{"id":"terrier/westhighland","gameName":"ウエスト・ハイランド・ホワイト・テリア","displayName":"ウエスト・ハイランド・ホワイト・テリア","englishName":"West Highland White Terrier","isBerner":false,"origin":"英国（スコットランド）","sizeClass":"小型","heightCm":"25～28","weightKg":"7～9","lifeExpectancyYears":"13～15","history":"地中や岩場の小動物を追うテリアとして活躍。","appearance":"白い硬めの被毛、立ち耳、短い直立気味の尾。","temperament":"大胆で好奇心が強い傾向。","care":"散歩と探索、被毛・皮膚の手入れ。","healthNotes":"皮膚炎（マラセチアなど）。","comparison":"日本スピッツは長いふさふさ毛と背負った尾、ウエスティは硬い毛。","trivia":"愛称はウエスティ。","gameHint":"白い被毛と立ち耳を持つ小型テリア。","photoApi":"https://dog.ceo/api/breed/terrier/westhighland/images/random/3","sources":[{"label":"AKC 犬種紹介","url":"https://www.akc.org/dog-breeds/west-highland-white-terrier/"},{"label":"PetMD 犬種の健康・飼育","url":"https://www.petmd.com/dog/breeds/west-highland-white-terrier"},{"label":"PetMD 補足資料","url":"https://www.petmd.com/dog/conditions/skin/c_dg_malassezia_dermatitis/p/3"}],"contentStatus":"draft_review_before_release"},{"id":"beagle","gameName":"ビーグル","displayName":"ビーグル","englishName":"Beagle","isBerner":false,"origin":"英国","sizeClass":"小～中型","heightCm":"小型33以下／標準33～38","weightKg":"小型9未満／標準9～14","lifeExpectancyYears":"10～15","history":"ウサギなどの匂いを追う嗅覚猟犬。","appearance":"垂れ耳、しっかりした胴と脚、短毛。三色や二色など。","temperament":"社交的で好奇心旺盛、匂いへの集中力が高い傾向。","care":"匂い探しと散歩、体重や垂れ耳の清潔に配慮。","healthNotes":"耳・体重・眼などの健康チェック。","comparison":"バセットは短脚で耳がさらに長く、全体が低い。","trivia":"声を使って仲間や人に位置を知らせる仕事をしてきた。","gameHint":"垂れ耳と嗅覚を活かした狩猟犬。","photoApi":"https://dog.ceo/api/breed/beagle/images/random/3","sources":[{"label":"AKC 犬種紹介","url":"https://www.akc.org/dog-breeds/beagle/"},{"label":"PetMD 犬種の健康・飼育","url":"https://www.petmd.com/dog/breeds/beagle"}],"contentStatus":"draft_review_before_release"},{"id":"pembroke","gameName":"ウェルシュ・コーギー・ペンブローク","displayName":"ウェルシュ・コーギー・ペンブローク","englishName":"Pembroke Welsh Corgi","isBerner":false,"origin":"英国（ウェールズ）","sizeClass":"小～中型","heightCm":"25～30","weightKg":"約11～14（目安）","lifeExpectancyYears":"12～13","history":"牛などを追う牧畜犬として発達。","appearance":"短い脚、狐のような頭、立ち耳、胴長。赤・フォーン・黒褐色など。","temperament":"賢く活動的で、周囲をよく観察する傾向。","care":"散歩と知育遊び。背・関節、体重に配慮。","healthNotes":"背中と関節の健康チェック。","comparison":"カーディガンは耳がより大きく丸みがあり、長い尾を持つ。尾だけでは判定できない。","trivia":"尾が短い個体もいるが、長い尾のペンブロークもいる。","gameHint":"短い脚と立ち耳が特徴。ウェールズ原産。","photoApi":"https://dog.ceo/api/breed/pembroke/images/random/3","sources":[{"label":"AKC 犬種紹介","url":"https://www.akc.org/dog-breeds/pembroke-welsh-corgi/"},{"label":"PetMD 犬種の健康・飼育","url":"https://www.petmd.com/dog/breeds/pembroke-welsh-corgi"}],"contentStatus":"draft_review_before_release"},{"id":"collie/border","gameName":"ボーダー・コリー","displayName":"ボーダー・コリー","englishName":"Border Collie","isBerner":false,"origin":"英国（スコットランドとイングランド境界周辺）","sizeClass":"中型","heightCm":"46～56","weightKg":"14～25","lifeExpectancyYears":"12～15","history":"羊を誘導するために発達した牧羊犬。","appearance":"引き締まった体、半立ち耳や立ち耳。長毛・短毛、白黒など多様。","temperament":"集中力が高く、仕事や学習を好む傾向。","care":"十分な運動に加え頭を使う遊び、休息も学ぶ機会を。","healthNotes":"股関節形成不全（JKC）。","comparison":"オーストラリアン・シェパードはより骨太な傾向。毛色だけでは区別しない。","trivia":"羊に強い視線を向け、低い姿勢で動くことがある。","gameHint":"牧羊犬として活躍。白黒を含む様々な毛色。","photoApi":"https://dog.ceo/api/breed/collie/border/images/random/3","sources":[{"label":"AKC 犬種紹介","url":"https://www.akc.org/dog-breeds/border-collie/"},{"label":"PetMD 犬種の健康・飼育","url":"https://www.petmd.com/dog/breeds/border-collie"},{"label":"JKC 補足資料","url":"https://www.jkc.or.jp/forms/typelist/"}],"contentStatus":"draft_review_before_release"},{"id":"sheepdog/shetland","gameName":"シェットランド・シープドッグ","displayName":"シェットランド・シープドッグ","englishName":"Shetland Sheepdog","isBerner":false,"origin":"英国（シェトランド諸島）","sizeClass":"小～中型","heightCm":"33～41","weightKg":"7～11","lifeExpectancyYears":"12～14","history":"シェトランド諸島で小型の牧羊犬として発達。","appearance":"細長い口元と豊かな胸の飾り毛、半立ち耳。","temperament":"周囲に敏感で学習好きな傾向。","care":"散歩と頭を使う遊び、豊かな下毛のブラッシング。","healthNotes":"コリー眼異常、股関節形成不全。","comparison":"ラフ・コリーによく似るが、独立した犬種で小柄。","trivia":"愛称はシェルティ。","gameHint":"豊かな飾り毛と細長い口元が特徴。","photoApi":"https://dog.ceo/api/breed/sheepdog/shetland/images/random/3","sources":[{"label":"PetMD 犬種の健康・飼育","url":"https://www.petmd.com/dog/breeds/shetland-sheepdog"},{"label":"参考資料 補足資料","url":"https://vcahospitals.com/companion/know-your-pet/dog-breeds/shetland-sheepdog"}],"contentStatus":"draft_review_before_release"},{"id":"bulldog/english","gameName":"ブルドッグ","displayName":"ブルドッグ","englishName":"Bulldog","isBerner":false,"origin":"英国","sizeClass":"中型","heightCm":"36～38","weightKg":"18～23","lifeExpectancyYears":"8～10","history":"かつて闘犬に用いられ、その後伴侶犬として発展。","appearance":"幅広い肩、太い首、短い鼻、しわ、低い筋肉質の体。","temperament":"落ち着いて人に親しむ傾向。","care":"涼しい環境で短めの散歩。呼吸・しわ・体重に配慮。","healthNotes":"短頭種気道症候群。","comparison":"フレンチ・ブルドッグは一般に小柄で立ち耳。","trivia":"現在の穏やかな伴侶犬の姿はかつての用途とは異なる。","gameHint":"幅広い頭、短い鼻、がっしりした体型。","photoApi":"https://dog.ceo/api/breed/bulldog/english/images/random/3","sources":[{"label":"AKC 犬種紹介","url":"https://www.akc.org/dog-breeds/bulldog/"},{"label":"PetMD 犬種の健康・飼育","url":"https://www.petmd.com/dog/breeds/bulldog"},{"label":"PetMD 補足資料","url":"https://www.petmd.com/dog/conditions/respiratory/brachycephalic-airway-syndrome-dogs"}],"contentStatus":"draft_review_before_release"},{"id":"hound/basset","gameName":"バセット・ハウンド","displayName":"バセット・ハウンド","englishName":"Basset Hound","isBerner":false,"origin":"フランス","sizeClass":"中型","heightCm":"約38以下","weightKg":"18～29","lifeExpectancyYears":"12～13","history":"低い体で匂いを追い、ウサギなどの猟を助けた。","appearance":"非常に長い垂れ耳、短脚、長い胴、たるみのある皮膚。","temperament":"ゆったりしていて匂いに夢中になる傾向。","care":"穏やかな散歩と嗅覚遊び。耳や皮膚の清潔、体重管理。","healthNotes":"皮膚・外耳の問題、股関節・肘関節の形成異常。","comparison":"ビーグルより地面に近く長い耳と重い体が特徴。","trivia":"バセットはフランス語で低いことに由来する。","gameHint":"長い垂れ耳と短い脚が特徴。","photoApi":"https://dog.ceo/api/breed/hound/basset/images/random/3","sources":[{"label":"PetMD 犬種の健康・飼育","url":"https://www.petmd.com/dog/breeds/basset-hound"}],"contentStatus":"draft_review_before_release"},{"id":"dalmatian","gameName":"ダルメシアン","displayName":"ダルメシアン","englishName":"Dalmatian","isBerner":false,"origin":"クロアチア（ダルマチアにちなむ）","sizeClass":"中～大型","heightCm":"48～61","weightKg":"20～32","lifeExpectancyYears":"11～13","history":"馬車の伴走犬として知られ、さまざまな仕事を担った。","appearance":"白地に黒や茶の丸い斑点、すらりとした短毛の体。","temperament":"活動的で人との運動を好む傾向。","care":"十分な散歩、走る遊び、短毛の手入れと飲水管理。","healthNotes":"聴覚や尿路の健康チェック。","comparison":"白黒のボーダー・コリーは大きな色の面が多く、斑点の形が異なる。","trivia":"子犬は成長とともに斑点がはっきりする。","gameHint":"白地に黒または茶色の斑点が特徴。","photoApi":"https://dog.ceo/api/breed/dalmatian/images/random/3","sources":[{"label":"AKC 犬種紹介","url":"https://www.akc.org/dog-breeds/dalmatian/"},{"label":"PetMD 犬種の健康・飼育","url":"https://www.petmd.com/dog/breeds/dalmatian"}],"contentStatus":"draft_review_before_release"},{"id":"australian/shepherd","gameName":"オーストラリアン・シェパード","displayName":"オーストラリアン・シェパード","englishName":"Australian Shepherd","isBerner":false,"origin":"米国","sizeClass":"中型","heightCm":"46～58","weightKg":"18～29","lifeExpectancyYears":"12～15","history":"米国の牧場で牧畜作業犬として発展。","appearance":"厚めの被毛。ブルーマール、レッドマール、黒や赤系など。","temperament":"賢く活動的で仕事への意欲が高い傾向。","care":"十分な運動と知育遊び、被毛のブラッシング。","healthNotes":"股関節・肘関節形成異常、進行性網膜萎縮（PRA）。","comparison":"バーニーズの三色に似た個体もいるが、体格や頭、白茶の分布を観察する。","trivia":"名前にはオーストラリアとあるが、犬種としての発展は米国。","gameHint":"多様な毛色を持つ牧羊犬。米国で発展した犬種。","photoApi":"https://dog.ceo/api/breed/australian/shepherd/images/random/3","sources":[{"label":"AKC 犬種紹介","url":"https://www.akc.org/dog-breeds/australian-shepherd/"},{"label":"PetMD 犬種の健康・飼育","url":"https://www.petmd.com/dog/breeds/australian-shepherd"}],"contentStatus":"draft_review_before_release"},{"id":"labrador","gameName":"ラブラドール・レトリーバー","displayName":"ラブラドール・レトリーバー","englishName":"Labrador Retriever","isBerner":false,"origin":"英国（カナダの犬にルーツ）","sizeClass":"大型","heightCm":"55～62","weightKg":"25～36","lifeExpectancyYears":"11～13","history":"水辺での回収作業を担った犬から英国で猟犬として発達。","appearance":"短く密な被毛、垂れ耳、太い尾。黒・黄・チョコレート。","temperament":"社交的で遊びや物の回収を好む傾向。","care":"運動と回収遊び、体重や耳の手入れ。","healthNotes":"股関節・肘関節の形成異常。","comparison":"ゴールデンは長毛で尾に飾り毛が多い。","trivia":"太い尾は「オッターテール（カワウソの尾）」と呼ばれる。","gameHint":"短く密な被毛と垂れ耳が特徴。","photoApi":"https://dog.ceo/api/breed/labrador/images/random/3","sources":[{"label":"AKC 犬種紹介","url":"https://www.akc.org/dog-breeds/labrador-retriever/"},{"label":"PetMD 犬種の健康・飼育","url":"https://www.petmd.com/dog/breeds/labrador-retriever"},{"label":"JKC 補足資料","url":"https://www.jkc.or.jp/forms/typelist/"},{"label":"PetMD 補足資料","url":"https://www.petmd.com/dog/conditions/musculoskeletal/hip-dysplasia-dogs"}],"contentStatus":"draft_review_before_release"},{"id":"akita","gameName":"秋田犬","displayName":"秋田犬","englishName":"Japanese Akitainu","isBerner":false,"origin":"日本","sizeClass":"大型","heightCm":"58～70（JKC標準）","weightKg":"25～34（日本秋田犬のAKC目安）","lifeExpectancyYears":"10～12","history":"東北の山地の猟犬を祖先に持ち、秋田県で発達。","appearance":"立ち耳、巻き尾、厚い被毛、骨太な体。赤・虎・白・胡麻。白以外には裏白を持つ。","temperament":"自立心と落ち着き、家族への愛情が見られる傾向。","care":"日々の散歩と社会化、換毛期のブラシ、暑さ対策。","healthNotes":"関節・眼・皮膚などの健康チェック（疾患詳細は日本秋田犬の資料で追加確認）。","comparison":"柴犬より大柄。米国系Akitaとは頭部や色などの標準が異なる。","trivia":"忠犬ハチ公は秋田犬として知られる。APIは米国系Akitaの画像が混ざる可能性がある。","gameHint":"日本原産の大型犬。立ち耳と巻き尾が特徴。","photoApi":"https://dog.ceo/api/breed/akita/images/random/3","sources":[{"label":"AKC 犬種紹介","url":"https://www.akc.org/dog-breeds/japanese-akitainu/"},{"label":"JKC 補足資料","url":"https://www.jkc.or.jp/breeds/akita/"},{"label":"JKC 補足資料","url":"https://www.jkc.or.jp/breeds/american-akita/"},{"label":"AKC・犬種クラブ 補足資料","url":"https://www.akc.org/breeder-programs/breed-health-testing-requirements/miscellaneous-class-fss-health-testing-requirements/"}],"contentStatus":"draft_review_before_release"},{"id":"german/shepherd","gameName":"ジャーマン・シェパード・ドッグ","displayName":"ジャーマン・シェパード・ドッグ","englishName":"German Shepherd Dog","isBerner":false,"origin":"ドイツ","sizeClass":"大型","heightCm":"56～66","weightKg":"23～41","lifeExpectancyYears":"7～10（PetMD）／12～14（AKC）","history":"牧羊作業を起源に、訓練能力を生かし各種作業犬として発展。","appearance":"立ち耳、長めの鼻口部、筋肉質の胴。黒茶・黒など。","temperament":"学習意欲、注意深さ、作業意欲が高い傾向。","care":"十分な散歩と知育、社会化。被毛と関節への配慮。","healthNotes":"股関節・肘関節の形成異常、変性性脊髄症。","comparison":"ドーベルマンは短毛でさらに細身。","trivia":"牧羊犬としての能力から、さまざまな作業分野で活躍している。","gameHint":"立ち耳と引き締まった体型。作業犬としても活躍。","photoApi":"https://dog.ceo/api/breed/german/shepherd/images/random/3","sources":[{"label":"AKC 犬種紹介","url":"https://www.akc.org/dog-breeds/german-shepherd-dog/"},{"label":"PetMD 犬種の健康・飼育","url":"https://www.petmd.com/dog/breeds/german-shepherd"},{"label":"JKC 補足資料","url":"https://www.jkc.or.jp/forms/typelist/"}],"contentStatus":"draft_review_before_release"},{"id":"doberman","gameName":"ドーベルマン","displayName":"ドーベルマン","englishName":"Doberman Pinscher","isBerner":false,"origin":"ドイツ","sizeClass":"大型","heightCm":"61～71","weightKg":"27～45","lifeExpectancyYears":"10～12","history":"警護の役目を目的に19世紀のドイツで発展。","appearance":"短毛、長い脚、細長い頭、黒茶・茶など。自然な耳は垂れる。","temperament":"注意深く運動好きで家族との関係を重視する傾向。","care":"運動・訓練・社会化、寒さにも配慮。","healthNotes":"拡張型心筋症（DCM）。","comparison":"ロットワイラーは頭や胴が幅広く骨太。","trivia":"写真で耳や尾の形が異なることがある。外科処置された形を犬種の必須特徴にはしない。","gameHint":"短毛で筋肉質な体つきが特徴。","photoApi":"https://dog.ceo/api/breed/doberman/images/random/3","sources":[{"label":"AKC 犬種紹介","url":"https://www.akc.org/dog-breeds/doberman-pinscher/"},{"label":"PetMD 犬種の健康・飼育","url":"https://www.petmd.com/dog/breeds/doberman-pinscher"},{"label":"PetMD 補足資料","url":"https://www.petmd.com/dog/slideshows/7-dog-breeds-risk-heart-disease"}],"contentStatus":"draft_review_before_release"},{"id":"pyrenees","gameName":"グレート・ピレニーズ","displayName":"グレート・ピレニーズ","englishName":"Great Pyrenees","isBerner":false,"origin":"フランス（ピレネー山脈）","sizeClass":"超大型","heightCm":"64～81","weightKg":"雌約39以上／雄約45以上","lifeExpectancyYears":"10～12","history":"ピレネー山脈で家畜を外敵から守ってきた。","appearance":"白い厚い被毛、垂れ耳、大きな体。薄い色の斑がある個体も。","temperament":"落ち着きと自立心があり警戒心を持つ傾向。","care":"穏やかな散歩、被毛の管理、暑さ対策。","healthNotes":"大型犬の関節と胃の健康チェック。","comparison":"サモエドは一般に小さく立ち耳と背負い尾。","trivia":"別名ピレニアン・マウンテン・ドッグ。","gameHint":"白く厚い被毛を持つ大型の家畜護衛犬。","photoApi":"https://dog.ceo/api/breed/pyrenees/images/random/3","sources":[{"label":"AKC 犬種紹介","url":"https://www.akc.org/dog-breeds/great-pyrenees/"},{"label":"PetMD 犬種の健康・飼育","url":"https://www.petmd.com/dog/breeds/great-pyrenees"}],"contentStatus":"draft_review_before_release"},{"id":"newfoundland","gameName":"ニューファンドランド","displayName":"ニューファンドランド","englishName":"Newfoundland","isBerner":false,"origin":"カナダ（ニューファンドランド）","sizeClass":"超大型","heightCm":"66～71（平均目安）","weightKg":"45～68","lifeExpectancyYears":"9～10","history":"漁師の手伝いや水難救助など、水辺での作業に活躍。","appearance":"黒・茶・白黒などの厚い被毛、幅広い頭と大きな足。","temperament":"温和で人に協力的な傾向。","care":"適度な運動、ブラシ、暑さや濡れた被毛に配慮。","healthNotes":"胃拡張・胃捻転、関節の健康。","comparison":"黒白の個体もいるが、バーニーズの茶眉と三色模様とは異なる。","trivia":"水での作業に適した体つきで、水難救助犬としても知られる。","gameHint":"厚い被毛と大きな体格。水難救助犬としても知られる。","photoApi":"https://dog.ceo/api/breed/newfoundland/images/random/3","sources":[{"label":"AKC 犬種紹介","url":"https://www.akc.org/dog-breeds/newfoundland/"},{"label":"PetMD 犬種の健康・飼育","url":"https://www.petmd.com/dog/breeds/newfoundland"}],"contentStatus":"draft_review_before_release"},{"id":"dane/great","gameName":"グレート・デーン","displayName":"グレート・デーン","englishName":"Great Dane","isBerner":false,"origin":"ドイツ","sizeClass":"超大型","heightCm":"71～81","weightKg":"50～79","lifeExpectancyYears":"7～10","history":"大型の獲物の猟や警護に使われた犬から発展。","appearance":"非常に背が高く、長い脚、筋肉質、短毛。ハールクインなど多彩。","temperament":"穏やかで家族に親しむ傾向。","care":"体格に合った散歩、足元の滑りや若齢期の関節に配慮。","healthNotes":"胃拡張・胃捻転、股関節形成不全、心臓疾患。","comparison":"ボルゾイは長毛で頭が細く曲線的。","trivia":"名前はデンマークを連想させるが、原産国はドイツ。","gameHint":"とても背が高く、長い脚を持つ大型犬。","photoApi":"https://dog.ceo/api/breed/dane/great/images/random/3","sources":[{"label":"AKC 犬種紹介","url":"https://www.akc.org/dog-breeds/great-dane/"},{"label":"PetMD 犬種の健康・飼育","url":"https://www.petmd.com/dog/breeds/great-dane"}],"contentStatus":"draft_review_before_release"},{"id":"samoyed","gameName":"サモエド","displayName":"サモエド","englishName":"Samoyed","isBerner":false,"origin":"ロシア（シベリア）","sizeClass":"中～大型","heightCm":"48～60","weightKg":"16～29","lifeExpectancyYears":"12～14","history":"北方地域でそり引きやトナカイの管理などに関わった。","appearance":"白やクリームの厚いダブルコート、立ち耳、背にかかる尾。","temperament":"明るく人と活動することを好む傾向。","care":"十分な散歩、遊び、頻繁なブラシと暑さ対策。","healthNotes":"股関節や眼の健康チェック。","comparison":"日本スピッツより大柄で力強い。グレート・ピレニーズは垂れ耳。","trivia":"口角が上がり笑顔のように見える「サモエドスマイル」。","gameHint":"白く厚い被毛、立ち耳、巻き尾が特徴。","photoApi":"https://dog.ceo/api/breed/samoyed/images/random/3","sources":[{"label":"AKC 犬種紹介","url":"https://www.akc.org/dog-breeds/samoyed/"},{"label":"PetMD 犬種の健康・飼育","url":"https://www.petmd.com/dog/breeds/samoyed"}],"contentStatus":"draft_review_before_release"},{"id":"malamute","gameName":"アラスカン・マラミュート","displayName":"アラスカン・マラミュート","englishName":"Alaskan Malamute","isBerner":false,"origin":"米国（アラスカ）","sizeClass":"大型","heightCm":"58～64（理想値）","weightKg":"34～39（推奨体格）","lifeExpectancyYears":"10～14","history":"北極圏で重い荷物をそりで運ぶ仕事を担った。","appearance":"厚い毛、幅のある頭、太い骨格とふさふさの尾。","temperament":"力強く活動的で自立心のある傾向。","care":"十分な運動と社会化、換毛期のブラシ。暑さ対策。","healthNotes":"股関節・肘関節の形成異常、白内障。","comparison":"ハスキーより骨太で重量感があり、重い荷の牽引に適した体つき。","trivia":"速度より力と持久力を重視するそり犬。","gameHint":"力強い体格と密な被毛を持つそり犬。","photoApi":"https://dog.ceo/api/breed/malamute/images/random/3","sources":[{"label":"PetMD 犬種の健康・飼育","url":"https://www.petmd.com/dog/breeds/alaskan-malamute"},{"label":"参考資料 補足資料","url":"https://www.royalkennelclub.com/breed-standards/working/alaskan-malamute/"}],"contentStatus":"draft_review_before_release"},{"id":"leonberg","gameName":"レオンベルガー","displayName":"レオンベルガー","englishName":"Leonberger","isBerner":false,"origin":"ドイツ","sizeClass":"超大型","heightCm":"65～80","weightKg":"41～77","lifeExpectancyYears":"約7","history":"レオンベルクで大型の伴侶・作業犬として発展。","appearance":"獅子色～赤褐色の長毛、黒いマスク状の顔、大きな体。","temperament":"落ち着きと家族への親しみが見られる傾向。","care":"適度な運動、ブラシ、暑さと成長期の関節への配慮。","healthNotes":"大型犬の関節・神経系の健康チェック（犬種特有の疾患の詳細は追加確認）。","comparison":"セント・バーナードは白と赤褐色の大きな斑。","trivia":"名前はドイツの町レオンベルクにちなむ。","gameHint":"大柄で豊かな毛並みと黒い顔の模様が特徴。","photoApi":"https://dog.ceo/api/breed/leonberg/images/random/3","sources":[{"label":"AKC 犬種紹介","url":"https://www.akc.org/dog-breeds/leonberger/"},{"label":"PetMD 犬種の健康・飼育","url":"https://www.petmd.com/dog/breeds/leonberger"}],"contentStatus":"draft_review_before_release"},{"id":"mountain/swiss","gameName":"グレーター・スイス・マウンテン・ドッグ","displayName":"グレーター・スイス・マウンテン・ドッグ","englishName":"Greater Swiss Mountain Dog","isBerner":false,"origin":"スイス","sizeClass":"超大型","heightCm":"60～72","weightKg":"39～64","lifeExpectancyYears":"8～11","history":"農場で牛追い、警備、荷車を引く仕事に使われた。","appearance":"黒地に白と茶の三色、短い密な被毛、頑健な体。","temperament":"自信と落ち着き、家族への親しみが見られる傾向。","care":"散歩と適度な作業遊び、ブラシ、若齢期の関節に配慮。","healthNotes":"股関節・肘関節の形成異常、てんかん、胃拡張・胃捻転。","comparison":"バーニーズとの最大の見分け方は毛の長さ。胸や眉の色はよく似る。","trivia":"英語圏での愛称はスウィッシー。","gameHint":"バーニーズに似た黒・白・茶の毛色だが短毛。","photoApi":"https://dog.ceo/api/breed/mountain/swiss/images/random/3","sources":[{"label":"PetMD 犬種の健康・飼育","url":"https://www.petmd.com/dog/breeds/greater-swiss-mountian-dog"},{"label":"AKC・犬種クラブ 補足資料","url":"https://cdn.akc.org/GreaterSwissMountainDog-club-flier.pdf"}],"contentStatus":"draft_review_before_release"},{"id":"setter/irish","gameName":"アイリッシュ・セター","displayName":"アイリッシュ・セター","englishName":"Irish Setter","isBerner":false,"origin":"アイルランド","sizeClass":"大型","heightCm":"64～69（目安）","weightKg":"27～32","lifeExpectancyYears":"12～15","history":"鳥の居場所を示す猟犬として発達。","appearance":"鮮やかな赤褐色の長毛、垂れ耳、細身の長い脚。","temperament":"陽気で活発、遊びを好む傾向。","care":"十分な散歩と運動、耳と飾り毛の手入れ。","healthNotes":"胃拡張・胃捻転。","comparison":"ゴールデンは金色で幅広い頭、セターは赤褐色で細長い体。","trivia":"赤い被毛のためレッド・セターとも呼ばれる。","gameHint":"赤褐色の被毛と長い飾り毛が特徴。","photoApi":"https://dog.ceo/api/breed/setter/irish/images/random/3","sources":[{"label":"AKC 犬種紹介","url":"https://www.akc.org/dog-breeds/irish-setter/"},{"label":"PetMD 犬種の健康・飼育","url":"https://www.petmd.com/dog/breeds/irish-setter"}],"contentStatus":"draft_review_before_release"},{"id":"borzoi","gameName":"ボルゾイ","displayName":"ボルゾイ","englishName":"Borzoi","isBerner":false,"origin":"ロシア","sizeClass":"大型","heightCm":"雌約66以上／雄約71以上","weightKg":"27～48","lifeExpectancyYears":"9～14","history":"ロシアで視覚と速さを生かして獲物を追う猟犬として発展。","appearance":"細長い頭、長い脚と尾、波打つことのある絹状の長毛。","temperament":"落ち着きと自立心が見られる傾向。","care":"安全な場所での運動と日々の散歩、被毛を手入れ。","healthNotes":"胸の深い大型犬として胃の健康チェック。","comparison":"グレート・デーンは短毛で頭部・体つきが異なる。","trivia":"ボルゾイはロシア語で速さを表す言葉に由来する。","gameHint":"長い脚と細長い頭を持つロシア原産の視覚猟犬。","photoApi":"https://dog.ceo/api/breed/borzoi/images/random/3","sources":[{"label":"AKC 犬種紹介","url":"https://www.akc.org/dog-breeds/borzoi/"},{"label":"PetMD 犬種の健康・飼育","url":"https://www.petmd.com/dog/breeds/borzoi"}],"contentStatus":"draft_review_before_release"},{"id":"chow","gameName":"チャウチャウ","displayName":"チャウチャウ","englishName":"Chow Chow","isBerner":false,"origin":"中国","sizeClass":"中～大型","heightCm":"43～51","weightKg":"20～32","lifeExpectancyYears":"8～12","history":"古くから中国で猟や番犬などの用途に関わった。","appearance":"非常に豊かな毛、幅広い頭、小さな立ち耳、背にのる尾。青黒い舌。","temperament":"自立心があり落ち着きや警戒心が見られる傾向。","care":"適度な散歩、厚い毛や皮膚の手入れ、暑さ対策。","healthNotes":"股関節・肘関節形成異常。","comparison":"サモエドは白毛が代表的で、口元や耳の形が違う。","trivia":"舌が青黒いのが特徴。ただし舌の色だけで犬種を断定しない。","gameHint":"豊かな被毛と青黒い舌で知られる犬種。","photoApi":"https://dog.ceo/api/breed/chow/images/random/3","sources":[{"label":"AKC 犬種紹介","url":"https://www.akc.org/dog-breeds/chow-chow/"},{"label":"PetMD 犬種の健康・飼育","url":"https://www.petmd.com/dog/breeds/chow-chow"}],"contentStatus":"draft_review_before_release"},{"id":"boxer","gameName":"ボクサー","displayName":"ボクサー","englishName":"Boxer","isBerner":false,"origin":"ドイツ","sizeClass":"大型","heightCm":"55～64","weightKg":"雄約29～36（雌はやや軽い）","lifeExpectancyYears":"10～12","history":"ドイツで狩猟・警護などに使われた犬から発展。","appearance":"四角い頭、短い鼻、しっかりした筋肉、短毛。フォーン・ブリンドルなど。","temperament":"遊び好きで活発、家族を好む傾向。","care":"散歩と遊び、暑さや呼吸に配慮。","healthNotes":"心筋症（ボクサーに関連する不整脈など）。","comparison":"ブルドッグより脚が長く引き締まった体。","trivia":"口元の形や身体を使った遊びが印象的な犬種。","gameHint":"短毛で筋肉質。四角い頭部が特徴。","photoApi":"https://dog.ceo/api/breed/boxer/images/random/3","sources":[{"label":"AKC 犬種紹介","url":"https://www.akc.org/dog-breeds/boxer/"},{"label":"PetMD 犬種の健康・飼育","url":"https://www.petmd.com/dog/breeds/boxer"},{"label":"PetMD 補足資料","url":"https://www.petmd.com/dog/conditions/cardiovascular/c_dg_cardiomyopathy_boxer"}],"contentStatus":"draft_review_before_release"},{"id":"rough/collie","gameName":"ラフ・コリー","displayName":"ラフ・コリー","englishName":"Rough Collie","isBerner":false,"origin":"英国（スコットランド）","sizeClass":"大型","heightCm":"56～66","weightKg":"23～34","lifeExpectancyYears":"12～14","history":"スコットランドなどで家畜を誘導する牧羊犬として発展。","appearance":"細長いくさび形の頭、半立ち耳、豊かな長毛。セーブル、三色など。","temperament":"周囲に敏感で学習・協力を好む傾向。","care":"日々の散歩、知育遊び、密な下毛の手入れ。","healthNotes":"コリー眼異常（CEA）、MDR1遺伝子変異による薬剤感受性に注意。","comparison":"シェルティより一般に大柄、頭部が細長い。","trivia":"コリーには短毛のスムース・コリーもいる。","gameHint":"長く豊かな被毛を持つ牧羊犬。","photoApi":"https://dog.ceo/api/breed/rough/collie/images/random/3","sources":[{"label":"AKC 犬種紹介","url":"https://www.akc.org/dog-breeds/collie/"},{"label":"PetMD 犬種の健康・飼育","url":"https://www.petmd.com/dog/breeds/collie"}],"contentStatus":"draft_review_before_release"},{"id":"havanese","gameName":"ハバニーズ","displayName":"ハバニーズ","englishName":"Havanese","isBerner":false,"origin":"キューバ","sizeClass":"小型","heightCm":"22～29","weightKg":"3～6","lifeExpectancyYears":"14～16","history":"キューバのハバナで伴侶犬として親しまれた。","appearance":"絹状で柔らかい長毛、垂れ耳、ふさふさの尾。色は多彩。","temperament":"人懐こく遊び好き、家族と過ごすことを好む傾向。","care":"散歩と室内遊び、被毛のもつれ予防。","healthNotes":"進行性網膜萎縮（PRA）など眼の健康。","comparison":"マルチーズは白毛が特徴、ハバニーズには多彩な毛色。","trivia":"名前はキューバの都市ハバナにちなむ。","gameHint":"長く柔らかな被毛と垂れ耳を持つ小型犬。キューバ原産。","photoApi":"https://dog.ceo/api/breed/havanese/images/random/3","sources":[{"label":"AKC 犬種紹介","url":"https://www.akc.org/dog-breeds/havanese/"},{"label":"PetMD 犬種の健康・飼育","url":"https://www.petmd.com/dog/breeds/havanese"}],"contentStatus":"draft_review_before_release"},{"id":"pinscher/miniature","gameName":"ミニチュア・ピンシャー","displayName":"ミニチュア・ピンシャー","englishName":"Miniature Pinscher","isBerner":false,"origin":"ドイツ","sizeClass":"小型","heightCm":"25～32","weightKg":"4～5","lifeExpectancyYears":"12～16","history":"小動物の駆除などに使われた小型犬から発展。","appearance":"小さく引き締まった体、短毛、長めの脚、黒茶や赤など。","temperament":"大胆で身軽、好奇心旺盛な傾向。","care":"散歩や遊び、寒さと足元に配慮。","healthNotes":"膝蓋骨脱臼。","comparison":"ドーベルマンに似るが、小型化した同種ではなく別犬種。","trivia":"独特の高く脚を上げる歩様を見せることがある。","gameHint":"小柄で引き締まった体型と短毛が特徴。","photoApi":"https://dog.ceo/api/breed/pinscher/miniature/images/random/3","sources":[{"label":"AKC 犬種紹介","url":"https://www.akc.org/dog-breeds/miniature-pinscher/"},{"label":"PetMD 犬種の健康・飼育","url":"https://www.petmd.com/dog/breeds/miniature-pinscher"}],"contentStatus":"draft_review_before_release"},{"id":"spitz/japanese","gameName":"日本スピッツ","displayName":"日本スピッツ","englishName":"Japanese Spitz","isBerner":false,"origin":"日本","sizeClass":"小～中型","heightCm":"30～38（AKC目安）","weightKg":"5～11","lifeExpectancyYears":"10～14","history":"20世紀の日本で白いスピッツ系の犬から発展。","appearance":"純白の長毛、立ち耳、黒い鼻、背に巻き上がる豊かな尾。","temperament":"明るく注意深く、人と過ごすことを好む傾向。","care":"散歩と遊び、換毛期のブラシ。","healthNotes":"膝や眼の健康チェック。","comparison":"サモエドより小柄、ポメラニアンより一般に大きい。","trivia":"白い毛と黒い目・鼻の対比が目を引く。","gameHint":"白い被毛、立ち耳とふさふさの尾が特徴。","photoApi":"https://dog.ceo/api/breed/spitz/japanese/images/random/3","sources":[{"label":"AKC 犬種紹介","url":"https://www.akc.org/dog-breeds/japanese-spitz/"},{"label":"PetMD 犬種の健康・飼育","url":"https://www.petmd.com/dog/breeds/japanese-spitz"}],"contentStatus":"draft_review_before_release"},{"id":"greyhound/italian","gameName":"イタリアン・グレーハウンド","displayName":"イタリアン・グレーハウンド","englishName":"Italian Greyhound","isBerner":false,"origin":"イタリア","sizeClass":"小型","heightCm":"33～38","weightKg":"3～6","lifeExpectancyYears":"14～15","history":"小型の視覚猟犬系で、イタリアなどの貴族の伴侶犬として親しまれた。","appearance":"きわめて細身、長い脚、短く滑らかな毛、小さな折れ耳。","temperament":"繊細で人と過ごすことを好み、俊敏な傾向。","care":"安全な散歩と遊び、寒さ、骨折や落下、歯のケアに配慮。","healthNotes":"進行性網膜萎縮（PRA）、脚や歯の健康。","comparison":"ミニチュア・ピンシャーより胸が深く腹部が引き締まり、体の曲線が目立つ。","trivia":"小型ながら視覚で対象を追うサイトハウンドの仲間。","gameHint":"細身で長い脚を持つ小型の視覚猟犬。","photoApi":"https://dog.ceo/api/breed/greyhound/italian/images/random/3","sources":[{"label":"AKC 犬種紹介","url":"https://www.akc.org/dog-breeds/italian-greyhound/"},{"label":"PetMD 犬種の健康・飼育","url":"https://www.petmd.com/dog/breeds/italian-greyhound"}],"contentStatus":"draft_review_before_release"},{"id":"corgi/cardigan","gameName":"ウェルシュ・コーギー・カーディガン","displayName":"ウェルシュ・コーギー・カーディガン","englishName":"Cardigan Welsh Corgi","isBerner":false,"origin":"英国（ウェールズ）","sizeClass":"小～中型","heightCm":"27～32","weightKg":"11～17","lifeExpectancyYears":"12～15","history":"ウェールズで家畜の誘導と農場の仕事をしてきた。","appearance":"短脚、胴長、丸みのある大きな立ち耳、長い尾。毛色は多彩。","temperament":"家族との活動を好み、賢く周囲をよく観察する傾向。","care":"散歩と知育遊び、体重と背中に配慮。","healthNotes":"股関節形成不全、進行性網膜萎縮（PRA）、椎間板疾患。","comparison":"ペンブロークより大きめの耳や長い尾、重めの体が手がかり。","trivia":"コーギーの2犬種は1934年に別犬種として区別された。","gameHint":"胴長で短い脚、大きな耳と長い尾が特徴。","photoApi":"https://dog.ceo/api/breed/corgi/cardigan/images/random/3","sources":[{"label":"PetMD 犬種の健康・飼育","url":"https://www.petmd.com/dog/breeds/cardigan-welsh-corgi"}],"contentStatus":"draft_review_before_release"}];
 const initial=()=>({bp:0,admitted:0,seen:[],round:0,updated:0,streak:0,bestStreak:0});
 let s=initial(),db=null,started=false,locked=true,revision=0,token=0,current=null,prepared=null;
 let canSave=true;
@@ -237,18 +287,208 @@ function importSave(){
   if(!confirm('現在の記録をバックアップの内容で置き換えますか？'))return;
   s=normalizeSave(v);canSave=true;el('manual').disabled=el('export').disabled=false;
   save();load(current||makeVisitor(dogs[0]));
+  if(activeTab==='book')renderBookList();
   el('message').textContent='復元しました！';
  }catch(e){el('message').textContent='セーブデータを確認してください。'}
 }
-function show(id){
- ['game','book','park','settings'].forEach(x=>el(x).classList.toggle('hidden',x!==id));
- if(id==='book'){
-  const panel=el(id);panel.replaceChildren();
-  const h=document.createElement('h2');h.textContent='📖 犬種図鑑';panel.append(h);
-  const c=document.createElement('p');c.textContent='発見済み '+s.seen.filter(n=>byName.has(n)).length+' / '+dogs.length+'犬種';panel.append(c);
-  if(!s.seen.length){const p=document.createElement('p');p.textContent='受付で犬に出会うと登録されます。';panel.append(p)}
-  for(const n of s.seen){const p=document.createElement('p'),b=document.createElement('b');b.textContent=n;p.append(b,document.createElement('br'),byName.get(n)?.[3]||'過去の登録記録');panel.append(p)}
+// 図鑑写真はゲームのBP・図鑑・連続記録とは別の小さなURLキャッシュ。
+// 過去セーブの名前とAPIキーはそのまま利用し、未発見犬種の画像は取得しない。
+const bookById=new Map(BREED_DATA.map(b=>[b.id,b]));
+const BOOK_PHOTO_KEY='bernerBookPhotosV1';
+let bookPhotos={};
+let activeTab='game',bookMode='all',bookDetailId=null,bookReturnId=null;
+let bookObserver=null,bookTasks=[],bookRunning=0;
+function dogPhotoURL(value){
+ try{const u=new URL(value);return u.protocol==='https:'&&u.hostname==='images.dog.ceo'&&u.pathname.startsWith('/breeds/')?u.href:null}catch(e){return null}
+}
+try{
+ const stored=JSON.parse(localStorage.getItem(BOOK_PHOTO_KEY)||'{}');
+ if(stored&&typeof stored==='object')for(const d of dogs){
+  const url=dogPhotoURL(stored[d[1]]);if(url)bookPhotos[d[1]]=url;
  }
+}catch(e){}
+function keepBookPhoto(id,value,replace=false){
+ const url=dogPhotoURL(value);
+ if(!bookById.has(id)||!url||(!replace&&bookPhotos[id]))return;
+ bookPhotos[id]=url;
+ try{localStorage.setItem(BOOK_PHOTO_KEY,JSON.stringify(bookPhotos))}catch(e){}
+}
+function rememberReceptionPhoto(d){
+ const image=el('photo');
+ if(image&&!image.hidden&&image.complete&&image.naturalWidth>0)keepBookPhoto(d[1],image.currentSrc||image.src);
+}
+function readBookURL(url){
+ return new Promise(resolve=>{
+  const image=new Image();
+  let done=false;
+  const finish=ok=>{if(done)return;done=true;clearTimeout(timer);image.onload=image.onerror=null;resolve(ok?image:null)};
+  const timer=setTimeout(()=>finish(false),6000);
+  image.onload=()=>finish(true);image.onerror=()=>finish(false);image.src=url;
+ });
+}
+async function fetchBookPhoto(d){
+ const id=d[1];
+ if(bookPhotos[id]){
+  const cached=await readBookURL(bookPhotos[id]);
+  if(cached)return cached;
+  delete bookPhotos[id];
+ }
+ // Use existing fetch/timeout/image-loading method, with its own visitor.
+ const image=await preload(makeVisitor(d));
+ if(image)keepBookPhoto(id,image.src,true);
+ return image;
+}
+function disconnectBook(){
+ if(bookObserver){bookObserver.disconnect();bookObserver=null}
+ bookTasks=[];
+}
+function pumpBook(){
+ while(bookRunning<3&&bookTasks.length){
+  const {slot,d,retry}=bookTasks.shift();
+  if(!slot.isConnected||activeTab!=='book')continue;
+  bookRunning++;
+  (async()=>{
+   let image=null;
+   try{image=await fetchBookPhoto(d)}catch(e){}
+   if(slot.isConnected&&activeTab==='book'){
+    if(image){
+     image.alt=d[0]+'の写真';image.decoding='async';slot.replaceChildren(image);
+     if(retry)retry.hidden=true;
+    }else{
+     slot.replaceChildren(makeNode('span','book-placeholder','写真を取得できませんでした'));
+     if(retry)retry.hidden=false;
+    }
+   }
+  })().finally(()=>{bookRunning--;pumpBook()});
+ }
+}
+function enqueueBook(slot,d,retry=null,priority=false){
+ if(!slot.isConnected||slot.dataset.loading==='yes')return;
+ slot.dataset.loading='yes';
+ const task={slot,d,retry};
+ if(priority)bookTasks.unshift(task);else bookTasks.push(task);
+ pumpBook();
+}
+function makeNode(tag,cls='',value){
+ const x=document.createElement(tag);if(cls)x.className=cls;if(value!==undefined)x.textContent=value;return x;
+}
+function makeBookSlot(d,cls){
+ const slot=makeNode(cls==='book-thumb'?'span':'div',cls);
+ slot.append(makeNode('span','book-placeholder','写真を読み込み中…'));
+ return slot;
+}
+function watchBookThumb(slot,d){
+ if(!('IntersectionObserver'in window)){enqueueBook(slot,d);return}
+ if(!bookObserver)bookObserver=new IntersectionObserver(entries=>{
+  for(const entry of entries)if(entry.isIntersecting){
+   const target=entry.target,breed=dogs.find(x=>x[1]===target.dataset.breed);
+   bookObserver?.unobserve(target);
+   if(breed)enqueueBook(target,breed);
+  }
+ },{rootMargin:'160px 0px'});
+ slot.dataset.breed=d[1];bookObserver.observe(slot);
+}
+function addBookSection(parent,title,text,cls=''){
+ const node=makeNode('section','book-section'+(cls?' '+cls:''));
+ node.append(makeNode('h3','',title),makeNode('p','',text));parent.append(node);return node;
+}
+function bookScroll(){
+ el('book').scrollIntoView({block:'start',behavior:'auto'});
+}
+function renderBookList(focusId=null){
+ disconnectBook();bookDetailId=null;
+ const panel=el('book');panel.replaceChildren(makeNode('h2','','📖 犬種図鑑'));
+ if(!started){panel.append(makeNode('p','','発見記録を読み込み中…'));return}
+ const discovered=[...new Set(s.seen)].filter(n=>byName.has(n)).map(n=>byName.get(n));
+ const names=new Set(discovered.map(d=>d[0]));
+ const undiscovered=dogs.filter(d=>!names.has(d[0]));
+ const count=makeNode('div','book-count'),strong=makeNode('strong','',discovered.length+' / '+dogs.length+' 犬種');
+ count.append(strong,makeNode('span','','発見済み'));panel.append(count);
+ const progress=makeNode('div','book-progress'),bar=makeNode('div');
+ progress.setAttribute('role','progressbar');progress.setAttribute('aria-label','図鑑の完成度');
+ progress.setAttribute('aria-valuemin','0');progress.setAttribute('aria-valuemax',String(dogs.length));progress.setAttribute('aria-valuenow',String(discovered.length));
+ bar.style.width=discovered.length/dogs.length*100+'%';progress.append(bar);panel.append(progress);
+ const tools=makeNode('div','book-tools');
+ for(const [mode,label] of [['all','すべて'],['seen','発見済み']]){
+  const btn=makeNode('button',bookMode===mode?'':'alt',label);
+  btn.type='button';btn.setAttribute('aria-pressed',String(bookMode===mode));
+  btn.onclick=()=>{bookMode=mode;renderBookList()};tools.append(btn);
+ }
+ panel.append(tools);
+ if(!discovered.length)panel.append(makeNode('p','book-empty','受付で犬に出会うと写真と情報が登録されます。'));
+ const grid=makeNode('div','book-grid');panel.append(grid);
+ // 現在までの発見順をそのまま維持、未発見は情報を隠す。
+ for(const d of discovered){
+  const card=makeNode('button','book-card');card.type='button';card.dataset.breed=d[1];card.setAttribute('aria-label',d[0]+'の詳細を見る');
+  const slot=makeBookSlot(d,'book-thumb');
+  const copy=makeNode('span','book-card-copy');
+  copy.append(makeNode('span','book-card-name',d[0]),makeNode('span','book-card-summary',d[3]),makeNode('span','book-card-detail','詳しく見る →'));
+  card.append(slot,copy);grid.append(card);card.onclick=()=>{bookReturnId=d[1];renderBookDetail(d[1])};
+  watchBookThumb(slot,d);
+ }
+ if(bookMode==='all')for(let i=0;i<undiscovered.length;i++){
+  const card=makeNode('div','book-card locked'),slot=makeNode('div','book-thumb','?'),copy=makeNode('div','book-card-copy');
+  slot.setAttribute('aria-hidden','true');copy.append(makeNode('span','book-card-name','未発見'),makeNode('span','book-card-summary','出会うと解放'));
+  card.append(slot,copy);grid.append(card);
+ }
+ if(focusId){
+  const card=[...grid.querySelectorAll('button.book-card')].find(c=>c.dataset.breed===focusId);
+  if(card){card.scrollIntoView({block:'center'});try{card.focus({preventScroll:true})}catch(e){card.focus()}}
+ }
+}
+function renderBookDetail(id){
+ const d=dogs.find(v=>v[1]===id),detail=bookById.get(id);
+ if(!d||!detail||!s.seen.includes(d[0])){renderBookList();return}
+ disconnectBook();bookDetailId=id;
+ const panel=el('book');panel.replaceChildren();
+ const back=makeNode('button','alt book-back','← 図鑑一覧に戻る');
+ back.type='button';back.onclick=()=>{renderBookList(bookReturnId);bookReturnId=null};panel.append(back);
+ panel.append(makeNode('h2','',detail.displayName),makeNode('p','book-english',detail.englishName));
+ const slot=makeBookSlot(d,'book-hero');panel.append(slot);
+ const retry=makeNode('button','alt book-retry','写真を再読み込み');retry.type='button';retry.hidden=true;
+ retry.onclick=()=>{retry.hidden=true;slot.dataset.loading='';slot.replaceChildren(makeNode('span','book-placeholder','写真を読み込み中…'));enqueueBook(slot,d,retry,true)};panel.append(retry);
+ const meta=makeNode('div','book-detail-meta');
+ meta.append(makeNode('span','',detail.origin),makeNode('span','',detail.sizeClass));panel.append(meta);
+ const stats=makeNode('div','book-stats');
+ for(const [label,value,unit] of [['体高',detail.heightCm,'cm'],['体重',detail.weightKg,'kg'],['寿命の目安',detail.lifeExpectancyYears,'年']]){
+  const box=makeNode('div');box.append(makeNode('small','',label),makeNode('b','',value),makeNode('span','book-unit',unit));stats.append(box);
+ }panel.append(stats);
+ addBookSection(panel,'🐾 外見の特徴',detail.appearance);
+ addBookSection(panel,'似た犬種との見分け方',detail.comparison);
+ addBookSection(panel,'性格の傾向',detail.temperament);
+ addBookSection(panel,'歴史・昔の役割',detail.history);
+ addBookSection(panel,'運動・お手入れ',detail.care);
+ addBookSection(panel,'健康チェック',detail.healthNotes);
+ addBookSection(panel,'豆知識',detail.trivia);
+ if(detail.maroNote){
+  const maro=addBookSection(panel,'😎 まろの豆知識',detail.maroNote.text,'book-maro');
+  maro.append(makeNode('small','',detail.maroNote.basis));
+ }
+ if(detail.extraFacts){
+  const f=detail.extraFacts;
+  addBookSection(panel,'バーニーズ特別情報','現地名：'+f.localName+'。JKC体高の目安：'+f.heightJKC+'。'+f.coat+' '+f.markings);
+ }
+ const src=makeNode('details','book-source');src.append(makeNode('summary','','参考資料・情報について'));
+ src.append(makeNode('p','','体高・体重・寿命は資料による目安です。性格・外見には個体差があります。健康情報は学習用で、診断や治療に代わるものではありません。図鑑の情報は順次確認・更新します。'));
+ if(id==='akita')src.append(makeNode('p','','画像APIの分類には、アメリカン・アキタの写真が混在する可能性があります。'));
+ const ul=makeNode('ul');for(const item of detail.sources){
+  const li=makeNode('li'),a=makeNode('a','',item.label+'（'+new URL(item.url).hostname+'）');a.href=item.url;a.target='_blank';a.rel='noopener noreferrer';li.append(a);ul.append(li);
+ }src.append(ul);panel.append(src);
+ const bottom=makeNode('button','alt book-back','← 図鑑一覧に戻る');bottom.type='button';bottom.onclick=back.onclick;panel.append(bottom);
+ enqueueBook(slot,d,retry,true);bookScroll();
+}
+
+function show(id){
+ if(!['game','book','park','settings'].includes(id))return;
+ if(activeTab==='book'&&id!=='book')disconnectBook();
+ activeTab=id;
+ ['game','book','park','settings'].forEach(x=>el(x).classList.toggle('hidden',x!==id));
+ document.querySelectorAll('nav [data-tab]').forEach(btn=>{
+  const selected=btn.dataset.tab===id;
+  btn.classList.toggle('alt',!selected);
+  if(selected)btn.setAttribute('aria-current','page');else btn.removeAttribute('aria-current');
+ });
+ if(id==='book'){renderBookList();}
  if(id==='park')el(id).innerHTML='<h2>🌳 小さなお庭</h2><p>迎えたバーニーズ：'+s.admitted+'匹</p><p style="font-size:32px">'+'🐕 '.repeat(Math.min(s.admitted,30))+'</p><p>施設建設は今後追加予定。</p>';
 }
 function selectDog(previous){
@@ -302,6 +542,7 @@ function answer(a){
  if(!started||locked||!canSave||!current)return;
  locked=true;const d=current.d,ok=a===d[2];
  s.round++;if(!s.seen.includes(d[0]))s.seen.push(d[0]);
+ rememberReceptionPhoto(d);
  if(ok){s.bp+=10;if(a)s.admitted++;s.streak++;s.bestStreak=Math.max(s.bestStreak,s.streak)}else{s.streak=0}
  el('feedback').textContent=(ok?'正解！ +10 BP':'惜しい！')+' '+d[0]+'。'+d[3];
  el('speech').textContent=bossReaction(ok,a);
@@ -325,6 +566,7 @@ async function start(){
  if(candidates.length)s=normalizeSave(candidates[0]);
  else if(invalid||(!localOK&&!result.ok)||(!result.ok&&!a)){canSave=false}
  started=true;update();
+ if(activeTab==='book')renderBookList();
  el('speech').textContent=randomLine(MARO_LINES.welcome);
  el('manual').disabled=el('export').disabled=!canSave;el('import').disabled=false;
  el('status').textContent=canSave?(candidates.length?'前回のセーブを読み込みました。':'新しいゲームです。'):'保存データを安全に確認できませんでした。再読み込みするか、バックアップから復元してください。';
